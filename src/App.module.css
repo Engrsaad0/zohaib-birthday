@@ -1,0 +1,184 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  transition: background 0.3s ease;
+}
+
+.logo {
+  font-family: 'Cinzel', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  letter-spacing: 2px;
+}
+
+.canvasContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: auto;
+}
+
+.htmlContent {
+  position: relative;
+  z-index: 10;
+  pointer-events: none; /* Let clicks pass through to canvas where empty */
+}
+
+/* Make actual UI elements clickable */
+.htmlContent section > * {
+  pointer-events: auto;
+}
+
+.heroSection {
+  padding-top: 10vh;
+}
+
+.heroCard {
+  padding: 3rem;
+  text-align: center;
+  max-width: 600px;
+  background: rgba(11, 43, 26, 0.4);
+}
+
+.heroCard h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.heroCard h2 {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(to right, #fff, var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.subtext {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+.scrollIndicator {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--secondary-color);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.mouse {
+  width: 26px;
+  height: 40px;
+  border: 2px solid var(--secondary-color);
+  border-radius: 20px;
+  position: relative;
+}
+
+.wheel {
+  width: 4px;
+  height: 8px;
+  background: var(--secondary-color);
+  border-radius: 2px;
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scrollWheel 2s infinite;
+}
+
+@keyframes scrollWheel {
+  0% { top: 6px; opacity: 1; }
+  100% { top: 24px; opacity: 0; }
+}
+
+.gallerySpacer {
+  height: 150vh; /* Plenty of scroll space to rotate gallery */
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10vh;
+  pointer-events: none;
+}
+
+.galleryHint {
+  color: var(--secondary-color);
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+.finalSection {
+  min-height: 80vh;
+}
+
+.giftCard {
+  padding: 4rem;
+  text-align: center;
+  max-width: 500px;
+  background: rgba(139, 28, 28, 0.3);
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+.giftCard h3 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--secondary-color);
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalContent {
+  background: linear-gradient(135deg, rgba(11, 43, 26, 0.95), rgba(139, 28, 28, 0.95));
+  padding: 3rem;
+  border-radius: 20px;
+  border: 1px solid var(--secondary-color);
+  text-align: center;
+  max-width: 400px;
+  box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
+  animation: floatIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.modalContent h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+@keyframes floatIn {
+  from { opacity: 0; transform: scale(0.8) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .heroCard h2 { font-size: 3rem; }
+  .heroCard { padding: 2rem; }
+  .gallerySpacer { height: 100vh; }
+}
